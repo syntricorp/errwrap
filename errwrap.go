@@ -1,3 +1,6 @@
+// Copyright (c) SyntriCorp, Inc.
+// SPDX-License-Identifier: MPL-2.0
+
 // Package errwrap implements methods to formalize error wrapping in Go.
 //
 // All of the top-level functions that take an `error` are built to be able
@@ -52,8 +55,8 @@ func Wrapf(format string, err error) error {
 		outerMsg = err.Error()
 	}
 
-	outer := errors.New(strings.Replace(
-		format, "{{err}}", outerMsg, -1))
+	outer := errors.New(strings.ReplaceAll(
+		format, "{{err}}", outerMsg))
 
 	return Wrap(outer, err)
 }
